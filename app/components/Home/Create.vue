@@ -4,7 +4,7 @@
       <HomeSectionHead
         index="03"
         label="Project generator · new in 1.5"
-        :chips="['2 templates', '10 modules', '3 deploy targets', 'vercube add']"
+        :chips="['2 templates', '11 modules', '6 deploy targets', 'vercube add']"
         to="/docs/getting-started/project-generator"
         link="Generator reference"
       >
@@ -97,6 +97,12 @@ const MODULES: Record<string, ModuleInfo> = {
     files: ['src/controller/TimeController.ts'],
     needs: ['storage'],
   },
+  ratelimit: {
+    name: 'Rate limit',
+    plugin: 'RateLimitPlugin, a @RateLimit() route',
+    files: ['src/controller/LoginController.ts'],
+    needs: ['storage'],
+  },
   queue: {
     name: 'Queue',
     plugin: 'QueuePlugin on {queue}',
@@ -113,14 +119,14 @@ const MODULES: Record<string, ModuleInfo> = {
   },
 };
 
-const ORDER = ['schema', 'auth', 'storage', 'cache', 'queue', 'scheduler', 'ws', 'telemetry', 'devtools', 'testing'];
+const ORDER = ['schema', 'auth', 'storage', 'cache', 'ratelimit', 'queue', 'scheduler', 'ws', 'telemetry', 'devtools', 'testing'];
 const DEFAULT_MODULES = ['schema', 'testing', 'devtools'];
 const CHOICES: Record<string, string[]> = {
   '--template': ['api', 'fullstack-vue'],
-  '--deploy': ['node', 'aws-lambda', 'azure-functions'],
+  '--deploy': ['node', 'aws-lambda', 'azure-functions', 'cloudflare', 'netlify', 'github-pages'],
   '--queue': ['bullmq', 'rabbitmq', 'kafka', 'memory'],
   '--scheduler-store': ['memory', 'redis', 'postgres'],
-  '--storage': ['memory', 's3'],
+  '--storage': ['memory', 'redis', 's3'],
   '--package-manager': ['pnpm', 'npm', 'yarn', 'bun', 'deno'],
 };
 const BOOLEAN_FLAGS = new Set(['--yes', '--force', '--no-install', '--no-git-init']);
@@ -220,20 +226,31 @@ function parse(input: string): Plan {
   const recipes = modules.map((id) => {
     const info = MODULES[id]!;
     let what = info.plugin.replace('{queue}', queue).replace('{scheduler}', scheduler).replace('{storage}', storage);
-    if (id === 'storage' && !picked.includes('storage')) what += ' (Cache needs it)';
+    if (id === 'storage' && !picked.includes('storage')) {
+      const needers = picked.filter((other) => MODULES[other]!.needs?.includes('storage')).map((other) => MODULES[other]!.name);
+      what += ` (${needers.join(' and ')} ${needers.length === 1 ? 'needs' : 'need'} it)`;
+    }
     return { name: info.name, what };
   });
   if (deploy === 'aws-lambda') recipes.push({ name: 'AWS Lambda', what: 'export const handler, serverless.yml' });
   if (deploy === 'azure-functions') recipes.push({ name: 'Azure Functions', what: 'an HTTP trigger and host.json' });
+  if (deploy === 'cloudflare') recipes.push({ name: 'Cloudflare', what: 'export default of the Worker, wrangler.jsonc' });
+  if (deploy === 'netlify') recipes.push({ name: 'Netlify', what: 'a function for every path, netlify.toml' });
+  if (deploy === 'github-pages') recipes.push({ name: 'GitHub Pages', what: 'static files only, a Pages workflow' });
   if (recipes.length === 0) recipes.push({ name: 'None', what: 'the template as it is' });
 
   const services = new Set<string>();
   if (selected.has('queue') && queue !== 'memory') services.add(queue === 'bullmq' ? 'redis' : queue);
   if (selected.has('scheduler') && scheduler !== 'memory') services.add(scheduler);
+  if (selected.has('storage') && storage === 'redis') services.add('redis');
 
   // Files: the template's own, then what each recipe writes (path -> recipe).
   const envOwner = ['auth', 'queue', 'scheduler', 'storage'].find((id) => selected.has(id));
-  const composeOwner = selected.has('queue') && queue !== 'memory' ? 'queue' : 'scheduler';
+  const drivers: [string, string][] = [
+    ['queue', queue],
+    ['scheduler', scheduler],
+  ];
+  const composeOwner = drivers.find(([id, driver]) => selected.has(id) && driver !== 'memory')?.[0] ?? 'storage';
   const files = new Map<string, string | undefined>([
     ['src/index.ts', undefined],
     ['src/boot/Container.ts', undefined],
@@ -252,6 +269,12 @@ function parse(input: string): Plan {
     files.set('host.json', deploy);
     files.set('local.settings.json', deploy);
   }
+  if (deploy === 'cloudflare') files.set('wrangler.jsonc', deploy);
+  if (deploy === 'netlify') {
+    files.set('netlify/functions/api.mts', deploy);
+    files.set('netlify.toml', deploy);
+  }
+  if (deploy === 'github-pages') files.set('.github/workflows/pages.yml', deploy);
 
   const tree = buildTree(
     template === 'fullstack-vue'
