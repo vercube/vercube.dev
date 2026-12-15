@@ -20,7 +20,7 @@ const targets = [
   { name: 'Bun', icon: 'i-simple-icons-bun', to: '/docs/deployment/node-server' },
   { name: 'Deno', icon: 'i-simple-icons-deno', to: '/docs/deployment/node-server' },
   { name: 'AWS Lambda', icon: 'i-simple-icons-awslambda', to: '/docs/deployment/aws-lambda' },
-  { name: 'Azure Functions', icon: 'i-simple-icons-microsoftazure', to: '/docs/deployment/azure-functions' },
+  { name: 'Azure', icon: 'i-simple-icons-microsoftazure', to: '/docs/deployment/azure-functions' },
   { name: 'Cloudflare', icon: 'i-simple-icons-cloudflare', to: '/docs/deployment/cloudflare' },
   { name: 'Netlify', icon: 'i-simple-icons-netlify', to: '/docs/deployment/netlify' },
   { name: 'Vercel', icon: 'i-simple-icons-vercel', to: '/docs/deployment/vercel' },
