@@ -112,7 +112,7 @@ const modules = [
     pkg: '@vercube/serverless',
     kind: 'deploy',
     icon: 'i-lucide-cloud',
-    text: 'Adapters for AWS Lambda and Azure Functions around the same app.',
+    text: 'Adapters for AWS Lambda, Azure Functions, Cloudflare and Netlify around the same app.',
     to: '/docs/modules/serverless/overview',
   },
   {
