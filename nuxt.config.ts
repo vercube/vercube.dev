@@ -53,6 +53,13 @@ export default defineNuxtConfig({
     },
   },
 
+  vite: {
+    optimizeDeps: {
+      // They load their kernel and workers relative to their own files.
+      exclude: ['untainer', 'unkernel'],
+    },
+  },
+
   mdc: {
     highlight: {
       noApiRoute: false,

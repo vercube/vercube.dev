@@ -6,6 +6,9 @@
 .cache
 dist
 
+# Bundled from demos/ by scripts/build-demos.mjs
+public/demos
+
 # Node dependencies
 node_modules
 
