@@ -350,7 +350,7 @@ export function createCacheStage(canvas: HTMLCanvasElement, options: StageOption
       const held = THREE.MathUtils.clamp(one.held.value, 0, 1.2);
       const left = one.until < 0 ? 0 : THREE.MathUtils.clamp((one.until - time) / one.span, 0, 1);
       // An entry that is too old is still there. It is no longer served.
-      const freshness = still ? 1 : left > 0 ? 1 : 0;
+      const freshness = still || left > 0 ? 1 : 0;
       const lit = THREE.MathUtils.clamp(one.lit.value, 0, 1);
       one.flash = Math.max(0, one.flash - dt * 1.5);
       one.entry.visible = held > 0.01;
