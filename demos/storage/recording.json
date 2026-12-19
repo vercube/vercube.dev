@@ -1,0 +1,15 @@
+[
+  {"t":1,"event":{"type":"app","state":"on","keys":{"cache":[],"files":[]}}},
+  {"t":622,"event":{"type":"saved","mount":"cache","key":"note:1"}},
+  {"t":1164,"event":{"type":"saved","mount":"files","key":"note:2"}},
+  {"t":1711,"event":{"type":"saved","mount":"cache","key":"note:3"}},
+  {"t":2261,"event":{"type":"saved","mount":"files","key":"note:4"}},
+  {"t":2811,"event":{"type":"saved","mount":"cache","key":"note:5"}},
+  {"t":3361,"event":{"type":"saved","mount":"files","key":"note:6"}},
+  {"t":4711,"event":{"type":"read","mount":"cache","key":"note:5","found":true}},
+  {"t":7213,"event":{"type":"app","state":"off"}},
+  {"t":8519,"event":{"type":"app","state":"starting"}},
+  {"t":8607,"event":{"type":"app","state":"on","keys":{"cache":[],"files":["note:2","note:4","note:6"]}}},
+  {"t":11224,"event":{"type":"read","mount":"cache","key":"note:5","found":false}},
+  {"t":14028,"event":{"type":"read","mount":"files","key":"note:6","found":true}}
+]
