@@ -27,6 +27,8 @@ interface View {
 export interface Cast {
   wide: View;
   compact: View;
+  /** Moves things to where they belong at this width. Called before anything below is read. */
+  arrange?: (compact: boolean) => void;
   /** Points that have to be in the picture. */
   corners: (compact: boolean) => [x: number, y: number, z: number][];
   /** Lettering on the floor. */
@@ -236,6 +238,7 @@ export function createWorld(canvas: HTMLCanvasElement, { still, onAnchors }: Sta
           // The room is turned with the viewer, or its lamps would sit as a grey sheen on every flat top.
           scene.environmentRotation.y = 0.82 - view.azimuth;
           back.position.set(Math.sin(view.azimuth + 0.7) * 11, 4, -Math.cos(view.azimuth + 0.7) * 11);
+          cast.arrange?.(small);
           paintSigns();
         }
         camera.aspect = width / height;

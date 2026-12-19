@@ -85,8 +85,9 @@ function look(event: PointerEvent) {
   scene?.look(((event.clientX - left) / width) * 2 - 1, ((event.clientY - top) / height) * 2 - 1);
 }
 
-const place = (index: number) => {
-  const point = anchors.value?.[index];
+/** By the number in the slot's name: the order of $slots is not that of the template. */
+const place = (name: string) => {
+  const point = anchors.value?.[Number(name.replace('anchor-', ''))];
   return point && { transform: `translate(${point.x}px, ${point.y}px) translateY(-100%)` };
 };
 defineSlots<Record<string, () => unknown>>();
@@ -97,7 +98,7 @@ defineSlots<Record<string, () => unknown>>();
     <canvas v-show="!flat" ref="canvas" :class="{ shown: anchors }" role="img" :aria-label="summary" />
     <p v-if="flat" class="summary">{{ summary }}</p>
     <div class="anchors" :class="{ shown: anchors || flat, flat }">
-      <div v-for="(_, name, index) in $slots" :key="name" class="anchor" :style="place(index)">
+      <div v-for="(_, name) in $slots" :key="name" class="anchor" :style="place(String(name))">
         <slot :name="name" />
       </div>
     </div>

@@ -45,6 +45,7 @@
     "@vercube/logger": "1.5.1",
     "@vercube/queue": "1.5.1",
     "@vercube/scheduler": "1.5.1",
+    "@vercube/ws": "1.5.1",
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
     "playwright-core": "1.57.0",

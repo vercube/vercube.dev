@@ -51,6 +51,24 @@ const scenarios = {
     await seen((event) => event.outcome === 'completed');
     await sleep(600);
   },
+  async websockets({ at }) {
+    const send = (name, event) => call('POST', '/send', { name, event });
+    await at(700);
+    await send('Ada', 'message');
+    await at(3400);
+    await send('Radia', 'typing');
+    await at(5200);
+    await send('Radia', 'message');
+    await at(8000);
+    await send('Grace', 'ping');
+    await at(10_400);
+    await call('POST', '/knock');
+    await at(13_000);
+    await send('Edsger', 'message');
+    await at(13_300);
+    await send('Linus', 'message');
+    await at(15_200);
+  },
 };
 
 async function record(name) {

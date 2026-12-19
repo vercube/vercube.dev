@@ -157,7 +157,7 @@ const status = computed(() => {
         <p class="note">
           <template v-if="phase === 'failed'">The container did not start. The recording goes on.</template>
           <template v-else-if="phase === 'stopped'">The container stopped after 3 minutes without use.</template>
-          <template v-else>Runs this consumer on Linux in your tab. Downloads about 40 MB the first time.</template>
+          <template v-else>Runs this code on Linux in your tab. Downloads about 40 MB the first time.</template>
         </p>
       </template>
 

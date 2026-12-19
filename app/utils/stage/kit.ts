@@ -27,20 +27,24 @@ export function block(width: number, height: number, depth: number, radius: numb
 
 let haze: THREE.CanvasTexture | undefined;
 
+/** Light that fades out from its middle. */
+export function hazeTexture() {
+  if (haze) return haze;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const context = canvas.getContext('2d')!;
+  const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (let i = 0; i <= 10; i++) gradient.addColorStop(i / 10, `rgb(255 255 255 / ${(1 - i / 10) ** 2.4})`);
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 128, 128);
+  haze = new THREE.CanvasTexture(canvas);
+  return haze;
+}
+
 /** A soft pool of light on the floor. Stands in for bloom, which would cost a pass over the whole picture. */
 export function pool(width: number, depth: number, color: THREE.Color) {
-  if (!haze) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 128;
-    const context = canvas.getContext('2d')!;
-    const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
-    for (let i = 0; i <= 10; i++) gradient.addColorStop(i / 10, `rgb(255 255 255 / ${(1 - i / 10) ** 2.4})`);
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 128, 128);
-    haze = new THREE.CanvasTexture(canvas);
-  }
   const material = new THREE.MeshBasicMaterial({
-    map: haze,
+    map: hazeTexture(),
     color,
     transparent: true,
     opacity: 0,
