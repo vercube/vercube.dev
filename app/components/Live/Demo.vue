@@ -17,9 +17,8 @@ const props = defineProps<{
   /** Folder in demos/. */
   name: string;
   label: string;
-  /** The listing, as a module. What comes before `from` is left out. */
-  source: string;
-  from: string;
+  /** The code behind the stage, from `?listing`. */
+  listing: { code: string; html: string };
   marks: Mark[];
   hot: string | undefined;
   caption: string;
@@ -33,10 +32,8 @@ const { phase, step, bytes, start, request } = useLiveApp(props.name);
 const live = computed(() => phase.value === 'live');
 const supported = ref(true);
 
-// ── The code, without its imports ──
-const code = props.source.slice(props.source.indexOf(props.from)).trimEnd();
-const { data: blocks } = useCodeBlocks(`live-${props.name}`, { code: `\`\`\`ts\n${code}\n\`\`\`` });
-const lines = code.split('\n');
+// ── The code ──
+const lines = props.listing.code.split('\n');
 const places = props.marks.map(
   ({ text, count, tone }) =>
     ({
@@ -167,7 +164,8 @@ const status = computed(() => {
     <div class="code">
       <div class="listing">
         <i v-for="(mark, i) in marks" :key="mark.name" class="mark" :class="{ on: hot === mark.name }" :style="places[i]" />
-        <LazyMDCRenderer v-if="blocks" :body="blocks.code" hydrate-on-idle />
+        <!-- eslint-disable-next-line vue/no-v-html -- our own file, colored while the site is built -->
+        <div v-html="listing.html" />
       </div>
     </div>
   </section>
@@ -342,10 +340,6 @@ button.status:active {
 }
 
 /* Shiki's output, without the chrome code blocks have in prose. */
-.listing :deep(.my-5) {
-  margin-block: 0;
-}
-
 .listing :deep(pre) {
   position: relative;
   margin: 0;
@@ -356,10 +350,6 @@ button.status:active {
   font-size: inherit;
   line-height: inherit;
   white-space: pre;
-}
-
-.listing :deep(button) {
-  display: none;
 }
 
 @keyframes breathe {

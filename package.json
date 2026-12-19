@@ -50,6 +50,7 @@
     "oxlint": "1.87.0",
     "playwright-core": "1.57.0",
     "rolldown": "1.2.12",
+    "shiki": "4.5.0",
     "typescript": "6.0.3",
     "untainer": "0.2.0",
     "vue-tsc": "3.3.12",

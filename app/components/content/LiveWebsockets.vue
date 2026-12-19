@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import source from '~~/demos/websockets/ChatGateway.ts?raw';
+import listing from '~~/demos/websockets/ChatGateway.ts?listing';
 import recording from '~~/demos/websockets/recording.json';
 import type { SocketEvent } from '~~/demos/websockets/events';
 
@@ -24,8 +24,7 @@ const names = ['Ada', 'Linus', 'Grace', 'Alan', 'Radia', 'Edsger'];
   <LiveDemo
     name="websockets"
     label="Live demo of the WebSocket module"
-    :source="source"
-    from="@Namespace"
+    :listing="listing"
     :marks="[
       { name: 'connect', text: 'query.token ===', count: 1, tone: 'red' },
       { name: 'message', text: `@Message({ event: 'message'`, count: 2, tone: 'accent' },

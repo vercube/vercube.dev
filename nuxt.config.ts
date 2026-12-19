@@ -3,6 +3,7 @@
 
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { listings } from './scripts/listing';
 
 // Set early so nuxt-og-image resolves `nitro-prerender` compatibility instead of the unknown
 // `github-pages` preset (the preset applies `static: true` after some module hooks run).
@@ -54,6 +55,7 @@ export default defineNuxtConfig({
   },
 
   vite: {
+    plugins: [listings()],
     optimizeDeps: {
       // They load their kernel and workers relative to their own files.
       exclude: ['untainer', 'unkernel'],

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import recording from '~~/demos/scheduler/recording.json';
-import source from '~~/demos/scheduler/ReportJobs.ts?raw';
+import listing from '~~/demos/scheduler/ReportJobs.ts?listing';
 import type { ClusterEvent } from '~~/demos/scheduler/events';
 
 // The scheduler on three replicas: each is a Node process of its own, and switching one off kills it.
@@ -18,8 +18,7 @@ const summary = computed(() => {
   <LiveDemo
     name="scheduler"
     label="Live demo of the scheduler on three replicas"
-    :source="source"
-    from="export class"
+    :listing="listing"
     :marks="[
       { name: 'every', text: '@Every', count: 1, tone: 'accent' },
       { name: 'overlap', text: 'overlap:', count: 1, tone: 'red' },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import source from '~~/demos/queue/EmailConsumer.ts?raw';
+import listing from '~~/demos/queue/EmailConsumer.ts?listing';
 import recording from '~~/demos/queue/recording.json';
 import type { QueueEvent } from '~~/demos/queue/events';
 
@@ -20,8 +20,7 @@ const summary = computed(
   <LiveDemo
     name="queue"
     label="Live demo of the queue module"
-    :source="source"
-    from="const Mail"
+    :listing="listing"
     :marks="[
       { name: 'schema', text: 'schema: Mail', count: 1, tone: 'red' },
       { name: 'retry', text: 'attempts:', count: 2, tone: 'amber' },
