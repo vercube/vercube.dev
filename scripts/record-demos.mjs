@@ -114,6 +114,25 @@ const scenarios = {
     await build('singleton', 'MemoryDatabase');
     await at(11_200);
   },
+  async cache({ at }) {
+    const get = (name, count = 1) => call('POST', '/get', { name, count });
+    await at(600);
+    await get('Ada');
+    await at(3200);
+    await get('Ada');
+    await at(4000);
+    await get('Ada');
+    await at(5000);
+    await get('Linus', 5);
+    await at(7600);
+    await get('Linus');
+    // Ada's entry is too old by now
+    await at(9200);
+    await get('Ada');
+    await at(11_800);
+    await call('POST', '/update', { name: 'Linus' });
+    await at(13_200);
+  },
 };
 
 async function record(name) {
