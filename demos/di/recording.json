@@ -1,0 +1,6 @@
+[
+  {"t":4,"event":{"type":"hello"}},
+  {"t":617,"event":{"type":"built","lifetime":"singleton","driver":"PostgresDatabase","steps":[{"service":"Users"},{"database":1},{"into":"Users","database":1},{"service":"Orders"},{"into":"Orders","database":1},{"service":"Reports"},{"into":"Reports","database":1}]}},
+  {"t":5610,"event":{"type":"built","lifetime":"transient","driver":"PostgresDatabase","steps":[{"service":"Users"},{"database":1},{"into":"Users","database":1},{"service":"Orders"},{"database":2},{"into":"Orders","database":2},{"service":"Reports"},{"database":3},{"into":"Reports","database":3}]}},
+  {"t":10608,"event":{"type":"built","lifetime":"singleton","driver":"MemoryDatabase","steps":[{"service":"Users"},{"database":1},{"into":"Users","database":1},{"service":"Orders"},{"into":"Orders","database":1},{"service":"Reports"},{"into":"Reports","database":1}]}}
+]
