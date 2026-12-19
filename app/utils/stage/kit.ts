@@ -110,8 +110,9 @@ const DIGITS = [
   '01110100011000101111000010001001100',
 ];
 
-/** Whether a dot of the display is lit for this number. */
+/** Whether a dot of the display is lit for this number. Nothing is for a negative one. */
 function litFor(value: number) {
+  if (value < 0) return { lit: new Set<number>() };
   const { columns } = DISPLAY;
   const text = String(value % 1000).padStart(2, '0');
   const start = Math.floor((columns - (text.length * 6 - 1)) / 2);

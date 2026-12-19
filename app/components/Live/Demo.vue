@@ -25,6 +25,8 @@ const props = defineProps<{
   /** What to try, until something has happened. */
   hint: string;
   recording: { t: number; event: unknown }[];
+  /** There is no app to run, only its recording. */
+  recorded?: boolean;
 }>();
 const emit = defineEmits<{ event: [event: unknown]; reset: [] }>();
 
@@ -146,6 +148,8 @@ const status = computed(() => {
         </li>
         <li class="bytes mono">{{ megabytes }} MB</li>
       </ol>
+
+      <p v-else-if="recorded" class="note"><slot name="note" /></p>
 
       <template v-else-if="supported">
         <button type="button" class="btn primary" @click="run">
