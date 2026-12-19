@@ -40,11 +40,13 @@
   "devDependencies": {
     "@nuxt/fonts": "^0.14.0",
     "@types/three": "0.186.0",
+    "@vercube/auth": "1.5.1",
     "@vercube/core": "1.5.1",
     "@vercube/di": "1.5.1",
     "@vercube/logger": "1.5.1",
     "@vercube/queue": "1.5.1",
     "@vercube/scheduler": "1.5.1",
+    "@vercube/storage": "1.5.1",
     "@vercube/ws": "1.5.1",
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",

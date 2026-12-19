@@ -1,0 +1,12 @@
+[
+  {"t":6,"event":{"type":"hello"}},
+  {"t":632,"event":{"type":"answered","name":"Guest","path":"/news","status":200}},
+  {"t":3214,"event":{"type":"checked","name":"Guest","error":"No valid token"}},
+  {"t":3215,"event":{"type":"answered","name":"Guest","path":"/profile","status":401}},
+  {"t":6007,"event":{"type":"checked","name":"Ada"}},
+  {"t":6009,"event":{"type":"answered","name":"Ada","path":"/profile","status":200}},
+  {"t":8809,"event":{"type":"checked","name":"Ada","error":"Role missing"}},
+  {"t":8810,"event":{"type":"answered","name":"Ada","path":"/admin","status":401}},
+  {"t":11606,"event":{"type":"checked","name":"Grace"}},
+  {"t":11607,"event":{"type":"answered","name":"Grace","path":"/admin","status":200}}
+]

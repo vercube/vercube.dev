@@ -69,6 +69,51 @@ const scenarios = {
     await send('Linus', 'message');
     await at(15_200);
   },
+  async auth({ at }) {
+    const visit = (name, path) => call('POST', '/visit', { name, path });
+    await at(600);
+    await visit('Guest', '/news');
+    await at(3200);
+    await visit('Guest', '/profile');
+    await at(6000);
+    await visit('Ada', '/profile');
+    await at(8800);
+    await visit('Ada', '/admin');
+    await at(11_600);
+    await visit('Grace', '/admin');
+    await at(12_400);
+  },
+  async storage({ at, seen }) {
+    const save = (mount) => call('POST', '/save', { mount });
+    const read = (mount) => call('POST', '/read', { mount });
+    for (let i = 0; i < 3; i++) {
+      await at(600 + i * 1100);
+      await save('cache');
+      await at(1150 + i * 1100);
+      await save('files');
+    }
+    await at(4700);
+    await read('cache');
+    await at(7200);
+    const up = seen((event) => event.state === 'on');
+    await call('POST', '/restart');
+    await up;
+    await sleep(2600);
+    await read('cache');
+    await sleep(2800);
+    await read('files');
+    await sleep(600);
+  },
+  async di({ at }) {
+    const build = (lifetime, driver) => call('POST', '/build', { lifetime, driver });
+    await at(600);
+    await build('singleton', 'PostgresDatabase');
+    await at(5600);
+    await build('transient', 'PostgresDatabase');
+    await at(10_600);
+    await build('singleton', 'MemoryDatabase');
+    await at(11_200);
+  },
 };
 
 async function record(name) {
