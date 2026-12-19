@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build-demos.mjs && nuxt build",
     "og:cache:clear": "rm -rf node_modules/.cache/nuxt/.nuxt/cache/nuxt-og-image .output/public/_og",
-    "demos:record": "node scripts/build-demos.mjs && node scripts/record-queue-demo.mjs",
+    "demos:record": "node scripts/build-demos.mjs && node scripts/record-demos.mjs",
     "og:verify": "node scripts/verify-og.mjs",
     "dev": "node scripts/build-demos.mjs && TMPDIR=/tmp nuxt dev",
     "preview": "nuxt preview",
@@ -44,6 +44,7 @@
     "@vercube/di": "1.5.1",
     "@vercube/logger": "1.5.1",
     "@vercube/queue": "1.5.1",
+    "@vercube/scheduler": "1.5.1",
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
     "playwright-core": "1.57.0",

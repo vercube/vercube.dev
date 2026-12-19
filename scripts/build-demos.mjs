@@ -10,7 +10,14 @@ for (const name of readdirSync(root)) {
     input: `${root}${name}/index.ts`,
     platform: 'node',
     // optional transports and tooling the demos never load
-    external: ['bullmq', 'ioredis', 'amqplib', 'kafkajs'],
+    external: ['bullmq', 'ioredis', 'amqplib', 'kafkajs', 'pg'],
+    // the scheduler's commands need the whole Vercube CLI, and a demo has no command line
+    plugins: [
+      {
+        name: 'no-cli',
+        load: (id) => (id.includes('/@vercube/scheduler/dist/Cli.') ? 'export const SchedulerCommand = undefined;' : undefined),
+      },
+    ],
     transform: { decorator: { legacy: true } },
     output: {
       file: fileURLToPath(new URL(`../public/demos/${name}.mjs`, import.meta.url)),

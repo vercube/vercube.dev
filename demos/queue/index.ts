@@ -8,7 +8,7 @@ import { TracedMemoryStrategy } from './TracedMemoryStrategy';
 
 // The app behind <LiveQueue>, run with node in a container in the reader's tab.
 const app = await createApp({
-  cfg: { logLevel: 'error', health: true, server: { port: 3000, host: '0.0.0.0' } },
+  cfg: { logLevel: 'error', health: true, server: { port: Number(process.env.PORT ?? 3000), host: '0.0.0.0' } },
   setup: async (app) => {
     app.addPlugin(QueuePlugin, { strategies: [defineQueueStrategy({ strategy: TracedMemoryStrategy })] });
     app.container.bind(Mailer);
