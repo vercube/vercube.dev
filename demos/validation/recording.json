@@ -1,0 +1,13 @@
+[
+  {"t":3,"event":{"type":"hello"}},
+  {"t":621,"event":{"type":"sent","id":1,"body":{"name":"Ada","email":"ada@example.com","age":36}}},
+  {"t":629,"event":{"type":"handled","id":1,"role":"user"}},
+  {"t":633,"event":{"type":"answered","id":1,"status":200,"issues":[]}},
+  {"t":4410,"event":{"type":"sent","id":2,"body":{"name":"Ada","email":"ada","age":36}}},
+  {"t":4416,"event":{"type":"answered","id":2,"status":400,"issues":[{"field":"email","message":"Invalid email address"}]}},
+  {"t":8609,"event":{"type":"sent","id":3,"body":{"name":"A","email":"ada@example.com","age":12}}},
+  {"t":8613,"event":{"type":"answered","id":3,"status":400,"issues":[{"field":"name","message":"Too small: expected string to have >=2 characters"},{"field":"age","message":"Too small: expected number to be >=18"}]}},
+  {"t":12809,"event":{"type":"sent","id":4,"body":{"name":"Ada","email":"ada@example.com","age":36}}},
+  {"t":12811,"event":{"type":"handled","id":4,"role":"user"}},
+  {"t":12812,"event":{"type":"answered","id":4,"status":200,"issues":[]}}
+]

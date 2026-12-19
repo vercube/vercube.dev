@@ -145,6 +145,19 @@ const scenarios = {
     await send('POST', false);
     await at(15_800);
   },
+  async validation({ at }) {
+    const good = { name: 'Ada', email: 'ada@example.com', age: 36 };
+    const send = (body) => call('POST', '/send', { ...good, ...body });
+    await at(600);
+    await send({});
+    await at(4400);
+    await send({ email: 'ada' });
+    await at(8600);
+    await send({ name: 'A', age: 12 });
+    await at(12_800);
+    await send({});
+    await at(16_200);
+  },
 };
 
 async function record(name) {

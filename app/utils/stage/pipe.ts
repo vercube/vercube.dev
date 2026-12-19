@@ -25,7 +25,7 @@ const RAIL = new THREE.Color('#544d66');
 type Station = MiddlewareName | 'Handler' | 'Timer after';
 
 /** An arch across the line. It is built along x, the way the parcels go, and shows its far side to the viewer. */
-function arch({ span, opening, clear, height, thick }: typeof GATE, tone: THREE.Color) {
+export function arch({ span, opening, clear, height, thick }: typeof GATE, tone: THREE.Color) {
   const group = new THREE.Group();
   const post = (span - opening) / 2;
   for (const side of [-1, 1]) {
