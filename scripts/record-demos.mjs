@@ -133,6 +133,18 @@ const scenarios = {
     await call('POST', '/update', { name: 'Linus' });
     await at(13_200);
   },
+  async middlewares({ at }) {
+    const send = (method, key) => call('POST', '/send', { method, key });
+    await at(600);
+    await send('GET', true);
+    await at(4600);
+    await send('GET', false);
+    await at(8000);
+    await send('POST', true);
+    await at(12_400);
+    await send('POST', false);
+    await at(15_800);
+  },
 };
 
 async function record(name) {
