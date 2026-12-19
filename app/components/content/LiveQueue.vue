@@ -28,6 +28,7 @@ const marks = [
 const root = ref<HTMLElement | null>(null);
 const paused = ref(false);
 const visible = ref(false);
+const ready = ref(false);
 let playback: ReturnType<typeof setTimeout>[] = [];
 
 function stopPlayback() {
@@ -43,7 +44,7 @@ function play() {
   playback.push(setTimeout(play, events.at(-1)!.t + 4200));
 }
 
-const playing = computed(() => visible.value && !paused.value && ['idle', 'failed'].includes(phase.value));
+const playing = computed(() => ready.value && visible.value && !paused.value && ['idle', 'failed'].includes(phase.value));
 watch(playing, (on) => {
   if (on) play();
   else stopPlayback();
@@ -53,7 +54,7 @@ let observer: IntersectionObserver | undefined;
 onMounted(() => {
   supported.value = canRunLive();
   paused.value = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  observer = new IntersectionObserver(([entry]) => (visible.value = !!entry?.isIntersecting), { threshold: 0.25 });
+  observer = new IntersectionObserver((entries) => (visible.value = entries.at(-1)!.isIntersecting), { threshold: 0.25 });
   observer.observe(root.value!);
 });
 onBeforeUnmount(() => {
@@ -105,8 +106,16 @@ const message = computed(() => {
 
 <template>
   <section ref="root" class="live my-5" aria-label="Live demo of the queue module">
-    <header class="bar">
-      <span class="title mono">EmailConsumer.ts</span>
+    <div class="scene">
+      <LiveQueueStage
+        :tiles="tiles"
+        :up="up"
+        :delivered="delivered"
+        :failed="failed"
+        :interactive="live"
+        @toggle="toggle"
+        @ready="ready = true"
+      />
       <button
         v-if="status === 'Recording'"
         type="button"
@@ -118,9 +127,7 @@ const message = computed(() => {
         Recording
       </button>
       <span v-else class="status" :class="{ on: live }" role="status"><i class="led" />{{ status }}</span>
-    </header>
-
-    <LiveQueueStage :tiles="tiles" :up="up" :delivered="delivered" :failed="failed" :interactive="live" @toggle="toggle" />
+    </div>
 
     <p class="caption" :aria-live="live ? 'polite' : 'off'">{{ message }}</p>
 
@@ -171,24 +178,17 @@ const message = computed(() => {
 .live {
   container: live / inline-size;
   border: 1px solid var(--h-line);
-  background: var(--h-panel);
+  background: #060608;
 }
 
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 38px;
-  padding: 0 6px 0 16px;
-  border-bottom: 1px solid var(--h-line);
-}
-
-.title {
-  font-size: 12px;
-  color: var(--h-muted);
+.scene {
+  position: relative;
 }
 
 .status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -229,12 +229,11 @@ button.status:active {
 }
 
 .caption {
-  min-height: 41px;
+  min-height: 24px;
   margin: 0;
-  padding: 10px 16px;
-  border-top: 1px solid var(--h-line);
-  font-size: 13px;
-  line-height: 20px;
+  padding: 0 20px;
+  font-size: 15px;
+  line-height: 24px;
   color: var(--h-ink);
 }
 
@@ -243,9 +242,8 @@ button.status:active {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  min-height: 61px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--h-line);
+  min-height: 72px;
+  padding: 14px 20px 22px;
 }
 
 .note {
@@ -323,7 +321,7 @@ button.status:active {
   position: relative;
   width: max-content;
   min-width: 100%;
-  padding: 0 16px;
+  padding: 0 20px;
 }
 
 .mark {
@@ -392,7 +390,12 @@ button.status:active {
 @container live (width < 600px) {
   /* Two lines, so that a longer sentence does not push the page. */
   .caption {
-    min-height: 61px;
+    min-height: 48px;
+    padding-inline: 16px;
+  }
+
+  .controls {
+    padding-inline: 16px;
   }
 
   .note {
