@@ -20,7 +20,9 @@ const targets = [
   { name: 'Bun', icon: 'i-simple-icons-bun', to: '/docs/deployment/node-server' },
   { name: 'Deno', icon: 'i-simple-icons-deno', to: '/docs/deployment/node-server' },
   { name: 'AWS Lambda', icon: 'i-simple-icons-awslambda', to: '/docs/deployment/aws-lambda' },
-  { name: 'Azure Functions', icon: 'i-simple-icons-microsoftazure', to: '/docs/deployment/azure-functions' },
+  { name: 'Azure', icon: 'i-simple-icons-microsoftazure', to: '/docs/deployment/azure-functions' },
+  { name: 'Cloudflare', icon: 'i-simple-icons-cloudflare', to: '/docs/deployment/cloudflare' },
+  { name: 'Netlify', icon: 'i-simple-icons-netlify', to: '/docs/deployment/netlify' },
   { name: 'Vercel', icon: 'i-simple-icons-vercel', to: '/docs/deployment/vercel' },
 ];
 </script>
@@ -43,7 +45,7 @@ const targets = [
 
 .cells {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 
 .cells li + li {
@@ -54,11 +56,12 @@ const targets = [
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  /* from the top, not centered: a name on two lines must not lift its logo above the others */
+  justify-content: flex-start;
   gap: 10px;
   height: 100%;
   min-height: 96px;
-  padding: 16px 8px;
+  padding: 25px 6px 10px;
   color: var(--h-dim);
   transition:
     color 200ms ease,
@@ -78,6 +81,7 @@ const targets = [
 .name {
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 11px;
+  line-height: 1.35;
   text-align: center;
 }
 
@@ -92,14 +96,14 @@ const targets = [
   }
 
   .cells {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .cells li:nth-child(4) {
+  .cells li:nth-child(5) {
     border-left: 0;
   }
 
-  .cells li:nth-child(n + 4) {
+  .cells li:nth-child(n + 5) {
     border-top: 1px solid var(--h-line);
   }
 }
