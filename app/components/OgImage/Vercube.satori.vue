@@ -56,7 +56,9 @@ const summary = computed(() => {
 });
 
 const LINE = '#26262b';
-const MARK = 'position: absolute; width: 9px; height: 9px; background: #09090b; border: 1px solid #52525b;';
+// Satori lays boxes out as a browser does, so padding and borders need border-box to stay inside the size.
+const MARK =
+  'box-sizing: border-box; position: absolute; width: 9px; height: 9px; background: #09090b; border: 1px solid #52525b;';
 </script>
 
 <template>
@@ -106,6 +108,7 @@ const MARK = 'position: absolute; width: 9px; height: 9px; background: #09090b; 
     <!-- Top band: the site header's brand. -->
     <div
       style="
+        box-sizing: border-box;
         position: absolute;
         top: 0;
         left: 64px;
@@ -130,6 +133,7 @@ const MARK = 'position: absolute; width: 9px; height: 9px; background: #09090b; 
     <!-- Content -->
     <div
       style="
+        box-sizing: border-box;
         position: absolute;
         top: 85px;
         left: 65px;
@@ -181,6 +185,7 @@ const MARK = 'position: absolute; width: 9px; height: 9px; background: #09090b; 
     <!-- Bottom band -->
     <div
       style="
+        box-sizing: border-box;
         position: absolute;
         top: 539px;
         left: 64px;
