@@ -18,7 +18,9 @@ const createImageSchema = () =>
 
 const docsSource = {
   cwd: process.env.VERCUBE_PATH ?? undefined,
-  repository: process.env.VERCUBE_PATH ? undefined : 'https://github.com/vercube/vercube/tree/main',
+  repository: process.env.VERCUBE_PATH
+    ? undefined
+    : { url: 'https://github.com/vercube/vercube', branch: process.env.VERCUBE_DOCS_BRANCH ?? 'main' },
   include: 'docs/**/*',
   exclude: ['docs/**/*.json'],
   prefix: '/docs',
